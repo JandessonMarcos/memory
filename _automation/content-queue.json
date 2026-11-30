@@ -4115,8 +4115,9 @@
       "title": "Resting Heart Rate: What Counts as Normal?",
       "kw": "resting heart rate normal",
       "cat": "Heart Health",
-      "status": "pending",
-      "words": 1900
+      "status": "skipped",
+      "words": 1900,
+      "skip_reason": "near-duplicate of existing resting-heart-rate-by-age/ (same AHA 60-100bpm range, by-age table, athlete point)"
     },
     {
       "slug": "omega-3-and-heart-health",
@@ -4132,8 +4133,9 @@
       "title": "Salt Substitutes and Blood Pressure: Do They Really Help?",
       "kw": "salt substitutes blood pressure",
       "cat": "Heart Health",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2026-11-30"
     },
     {
       "slug": "music-training-and-brain-health",

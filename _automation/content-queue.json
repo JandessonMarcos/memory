@@ -4142,8 +4142,9 @@
       "title": "Music Training and Brain Health: Does Learning an Instrument Help?",
       "kw": "music training brain health",
       "cat": "Brain Health",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2026-12-01"
     },
     {
       "slug": "second-language-learning-adults-memory",

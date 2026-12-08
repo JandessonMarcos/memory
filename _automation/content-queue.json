@@ -4188,7 +4188,8 @@
    "kw": "napping memory consolidation",
    "cat": "Memory",
    "status": "pending",
-   "words": 1900
+   "words": 1900,
+   "note": "SKIPPED 2026-12-08: near-duplicate of already-published napping-and-memory (same nap-length thresholds 10-20/30-60/90 min, same sleep-spindle/REM mechanism, same 'naps too much' risk angle, overlapping FAQ). Needs a genuinely distinct angle (or should be dropped) before publishing."
   },
   {
    "slug": "gum-chewing-and-focus",
@@ -4213,8 +4214,9 @@
    "title": "Cortisol and Weight Gain: Is Stress Really Making You Gain Weight?",
    "kw": "cortisol and weight gain",
    "cat": "Energy & Metabolism",
-   "status": "pending",
-   "words": 1900
+   "status": "done",
+   "words": 1900,
+   "published": "2026-12-08"
   },
   {
    "slug": "iron-deficiency-and-energy",

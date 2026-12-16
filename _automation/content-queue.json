@@ -4287,14 +4287,16 @@
    "kw": "social isolation brain health",
    "cat": "Brain Health",
    "status": "pending",
-   "words": 1900
+   "words": 1900,
+   "note": "SKIPPED 2026-12-16: near-duplicate risk. The site already covers this ground twice (loneliness-and-cognitive-decline: PAQUID-style cohort evidence, sleep/cortisol/stimulation mechanisms, living-alone-vs-lonely distinction; social-connection-brain-health: Surgeon General advisory, Harvard Study of Adult Development, quality-over-quantity, video calls vs texting, recurring commitments, pets). A third article on social isolation and the brain would repeat the same studies and mechanisms. Needs a genuinely distinct angle (e.g. a specific new study, a narrow sub-population, or an angle neither existing piece covers) before publishing, or should be dropped/merged."
   },
   {
    "slug": "finasteride-side-effects",
    "title": "Finasteride Side Effects: What to Know Before You Start",
    "kw": "finasteride side effects",
    "cat": "Men's Health",
-   "status": "pending",
+   "status": "done",
+   "published": "2026-12-16",
    "words": 1900
   },
   {
@@ -4389,6 +4391,331 @@
    "slug": "intermittent-fasting-pros-cons",
    "title": "Intermittent Fasting: Pros, Cons and Who Should Be Cautious",
    "kw": "intermittent fasting pros cons",
+   "cat": "Nutrition",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "episodic-vs-semantic-memory-explained",
+   "title": "Episodic vs. Semantic Memory: What's the Difference?",
+   "kw": "episodic vs semantic memory",
+   "cat": "Memory",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "proust-effect-smell-and-memory",
+   "title": "The Proust Effect: Why Smells Trigger Vivid Memories",
+   "kw": "smell and memory proust effect",
+   "cat": "Memory",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "melatonin-dosage-for-adults",
+   "title": "Melatonin Dosage for Adults: How Much Is Safe?",
+   "kw": "melatonin dosage for adults",
+   "cat": "Sleep",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "atrial-fibrillation-early-signs",
+   "title": "Atrial Fibrillation Early Signs: What Not to Ignore",
+   "kw": "atrial fibrillation early signs",
+   "cat": "Heart Health",
+   "status": "pending",
+   "words": 1900,
+   "angle": "Educational: common early symptoms and when to seek care. Not a diagnostic tool; keep the see-a-doctor caveat prominent."
+  },
+  {
+   "slug": "ibs-trigger-foods",
+   "title": "IBS Trigger Foods: What Tends to Set Off Symptoms",
+   "kw": "ibs trigger foods",
+   "cat": "Gut Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "tip-of-the-tongue-phenomenon",
+   "title": "Tip-of-the-Tongue Phenomenon: Why It Happens",
+   "kw": "tip of the tongue phenomenon",
+   "cat": "Memory",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "doorway-effect-forgetting",
+   "title": "The Doorway Effect: Why You Forget Why You Walked In",
+   "kw": "doorway effect forgetting",
+   "cat": "Memory",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "adrenal-fatigue-myth-explained",
+   "title": "Is 'Adrenal Fatigue' Real? What the Evidence Says",
+   "kw": "adrenal fatigue",
+   "cat": "Energy & Metabolism",
+   "status": "pending",
+   "words": 1900,
+   "angle": "DEBUNK, carefully: 'adrenal fatigue' is not a recognized medical diagnosis; explain what's likely really going on (poor sleep, thyroid issues, depression, true adrenal insufficiency) and when to see a doctor. Do not validate the pseudoscientific framing."
+  },
+  {
+   "slug": "plantar-fasciitis-relief-exercises",
+   "title": "Plantar Fasciitis Relief: Exercises That Actually Help",
+   "kw": "plantar fasciitis relief exercises",
+   "cat": "Joints & Mobility",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "low-sperm-count-causes",
+   "title": "Low Sperm Count: Common Causes and What Helps",
+   "kw": "low sperm count causes",
+   "cat": "Men's Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "nostalgia-and-brain-health",
+   "title": "Nostalgia and Brain Health: Surprising Psychological Benefits",
+   "kw": "nostalgia and brain health",
+   "cat": "Brain Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "aerobic-vs-resistance-exercise-memory",
+   "title": "Aerobic vs. Resistance Exercise: Which Helps Memory More?",
+   "kw": "aerobic vs resistance exercise memory",
+   "cat": "Brain Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "pcos-symptoms-and-management",
+   "title": "PCOS Symptoms: What to Know and How It's Managed",
+   "kw": "pcos symptoms",
+   "cat": "Women's Health",
+   "status": "pending",
+   "words": 1900,
+   "angle": "Educational overview of symptoms and general management approaches (lifestyle, medical options at a high level). Hedge, no diagnostic claims, send readers to a doctor/gynecologist for actual diagnosis and treatment."
+  },
+  {
+   "slug": "plant-based-protein-sources-complete",
+   "title": "Plant-Based Protein Sources: A Complete Guide",
+   "kw": "plant based protein sources",
+   "cat": "Nutrition",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "sleep-divorce-separate-bedrooms",
+   "title": "Sleep Divorce: Do Separate Bedrooms Improve Sleep?",
+   "kw": "sleep divorce separate bedrooms",
+   "cat": "Sleep",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "awe-and-brain-health",
+   "title": "Awe and Brain Health: What the Research Shows",
+   "kw": "awe and brain health",
+   "cat": "Brain Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "reading-fiction-and-brain-health",
+   "title": "Reading Fiction and Brain Health: What Studies Show",
+   "kw": "reading fiction brain health",
+   "cat": "Brain Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "coffee-and-heart-health",
+   "title": "Coffee and Heart Health: What the Evidence Shows",
+   "kw": "coffee and heart health",
+   "cat": "Heart Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "gut-brain-axis-explained",
+   "title": "The Gut-Brain Axis Explained: How They're Connected",
+   "kw": "gut brain axis explained",
+   "cat": "Gut Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "magnesium-and-energy-levels",
+   "title": "Magnesium and Energy Levels: Is There a Real Link?",
+   "kw": "magnesium and energy levels",
+   "cat": "Energy & Metabolism",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "birdwatching-and-cognitive-health",
+   "title": "Birdwatching and Cognitive Health: An Overlooked Hobby",
+   "kw": "birdwatching cognitive health",
+   "cat": "Aging Well",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "life-review-reminiscence-therapy",
+   "title": "Reminiscence Therapy: How Life Review Helps Memory Care",
+   "kw": "reminiscence therapy memory",
+   "cat": "Aging Well",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "shoulder-impingement-exercises",
+   "title": "Shoulder Impingement: Exercises That Help It Heal",
+   "kw": "shoulder impingement exercises",
+   "cat": "Joints & Mobility",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "male-pattern-baldness-causes",
+   "title": "Male Pattern Baldness: Causes and What Actually Helps",
+   "kw": "male pattern baldness causes",
+   "cat": "Men's Health",
+   "status": "pending",
+   "words": 1900,
+   "angle": "Focus on genetics/DHT/Norwood scale and the general treatment landscape (not a deep dive on any one drug). We already have finasteride-side-effects covering that drug's risks in depth; link to it rather than repeating, and keep this piece about causes and the full range of options."
+  },
+  {
+   "slug": "postmenopausal-weight-gain-causes",
+   "title": "Postmenopausal Weight Gain: Why It Happens",
+   "kw": "postmenopausal weight gain causes",
+   "cat": "Women's Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "intergenerational-programs-cognitive-health",
+   "title": "Intergenerational Programs and Cognitive Health in Older Adults",
+   "kw": "intergenerational programs cognitive health",
+   "cat": "Aging Well",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "museum-visits-and-cognitive-health",
+   "title": "Museum Visits and Cognitive Health: What Studies Show",
+   "kw": "museum visits cognitive health",
+   "cat": "Aging Well",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "food-labels-how-to-read-them",
+   "title": "How to Read Food Labels: A Practical Guide",
+   "kw": "how to read food labels",
+   "cat": "Nutrition",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "cpap-alternatives-mild-sleep-apnea",
+   "title": "CPAP Alternatives for Mild Sleep Apnea: What Helps",
+   "kw": "cpap alternatives mild sleep apnea",
+   "cat": "Sleep",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "exercise-and-cholesterol-levels",
+   "title": "Exercise and Cholesterol: How Much Actually Helps?",
+   "kw": "exercise and cholesterol levels",
+   "cat": "Heart Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "rhodiola-rosea-for-memory",
+   "title": "Rhodiola Rosea for Memory: Benefits and Evidence",
+   "kw": "rhodiola rosea memory",
+   "cat": "Ingredients",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "lions-mane-mushroom-and-brain-health",
+   "title": "Lion's Mane Mushroom and Brain Health: What Studies Show",
+   "kw": "lions mane mushroom brain health",
+   "cat": "Ingredients",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "constipation-remedies-that-work",
+   "title": "Constipation Remedies That Actually Work",
+   "kw": "constipation remedies that work",
+   "cat": "Gut Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "mitochondria-and-energy-levels-explained",
+   "title": "Mitochondria and Energy Levels: The Real Connection",
+   "kw": "mitochondria and energy levels",
+   "cat": "Energy & Metabolism",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "osteoarthritis-vs-rheumatoid-arthritis-differences",
+   "title": "Osteoarthritis vs. Rheumatoid Arthritis: Key Differences",
+   "kw": "osteoarthritis vs rheumatoid arthritis",
+   "cat": "Joints & Mobility",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "acetyl-l-carnitine-brain-health",
+   "title": "Acetyl-L-Carnitine for Brain Health: Benefits and Dosage",
+   "kw": "acetyl l carnitine brain health",
+   "cat": "Ingredients",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "vinpocetine-for-memory",
+   "title": "Vinpocetine for Memory: Does It Work? What to Know",
+   "kw": "vinpocetine for memory",
+   "cat": "Ingredients",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "varicocele-symptoms-and-treatment",
+   "title": "Varicocele Symptoms: What to Know and When to Treat It",
+   "kw": "varicocele symptoms treatment",
+   "cat": "Men's Health",
+   "status": "pending",
+   "words": 1900
+  },
+  {
+   "slug": "endometriosis-symptoms-and-diagnosis",
+   "title": "Endometriosis Symptoms: Early Signs and Diagnosis",
+   "kw": "endometriosis symptoms diagnosis",
+   "cat": "Women's Health",
+   "status": "pending",
+   "words": 1900,
+   "angle": "Educational: common symptoms, why diagnosis is often delayed, and what the diagnostic process looks like. Not a substitute for medical evaluation; keep the see-a-doctor/gynecologist guidance prominent."
+  },
+  {
+   "slug": "added-sugar-daily-limit-guidelines",
+   "title": "Added Sugar Limits: How Much Is Too Much Daily?",
+   "kw": "added sugar daily limit",
    "cat": "Nutrition",
    "status": "pending",
    "words": 1900

@@ -4332,7 +4332,8 @@
       "kw": "cold plunge brain health",
       "cat": "Brain Health",
       "status": "pending",
-      "words": 1900
+      "words": 1900,
+      "note": "SKIPPED 2026-12-20: near-duplicate of two already-published pieces, cold-exposure-and-cognitive-function and cold-water-and-brain (same norepinephrine/alertness mechanism, same cold-shower-vs-plunge framing, same who-should-skip-it caveats). Needs a genuinely distinct angle before publishing, or should be dropped/merged."
     },
     {
       "slug": "iron-deficiency-women",
@@ -4340,14 +4341,16 @@
       "kw": "iron deficiency in women",
       "cat": "Women's Health",
       "status": "pending",
-      "words": 1900
+      "words": 1900,
+      "note": "SKIPPED 2026-12-20: near-duplicate of the already-published iron-deficiency-women-signs, which already has a dedicated H2 ('Why are women more likely to run low on iron?') covering this exact angle, plus signs, anemia distinction, food/dosage and testing. Needs a genuinely distinct angle before publishing, or should be dropped/merged."
     },
     {
       "slug": "hormonal-acne-adult-women",
       "title": "Hormonal Acne in Adult Women: Causes and What Helps",
       "kw": "hormonal acne adult women",
       "cat": "Women's Health",
-      "status": "pending",
+      "status": "done",
+      "published": "2026-12-20",
       "words": 1900
     },
     {

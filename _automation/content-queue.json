@@ -4189,7 +4189,7 @@
       "cat": "Memory",
       "status": "pending",
       "words": 1900,
-      "note": "SKIPPED 2026-12-08: near-duplicate of already-published napping-and-memory (same nap-length thresholds 10-20/30-60/90 min, same sleep-spindle/REM mechanism, same 'naps too much' risk angle, overlapping FAQ). Needs a genuinely distinct angle (or should be dropped) before publishing."
+      "note": "SKIPPED 2026-12-21: near-duplicate of already-published napping-and-memory and sleep-and-memory-consolidation (same Mednick/hippocampus/spindle research, same nap-length and timing advice). Needs a genuinely distinct angle before publishing, or should be dropped/merged."
     },
     {
       "slug": "gum-chewing-and-focus",
@@ -4288,7 +4288,7 @@
       "cat": "Brain Health",
       "status": "pending",
       "words": 1900,
-      "note": "SKIPPED 2026-12-16: near-duplicate risk. The site already covers this ground twice (loneliness-and-cognitive-decline: PAQUID-style cohort evidence, sleep/cortisol/stimulation mechanisms, living-alone-vs-lonely distinction; social-connection-brain-health: Surgeon General advisory, Harvard Study of Adult Development, quality-over-quantity, video calls vs texting, recurring commitments, pets). A third article on social isolation and the brain would repeat the same studies and mechanisms. Needs a genuinely distinct angle (e.g. a specific new study, a narrow sub-population, or an angle neither existing piece covers) before publishing, or should be dropped/merged."
+      "note": "SKIPPED 2026-12-21: near-duplicate of already-published loneliness-and-cognitive-decline, which already distinguishes social isolation from loneliness and covers the same mechanisms (sleep, cognitive stimulation) and the same NIA/Lancet framing. Needs a genuinely distinct angle before publishing, or should be dropped/merged."
     },
     {
       "slug": "finasteride-side-effects",
@@ -4333,7 +4333,7 @@
       "cat": "Brain Health",
       "status": "pending",
       "words": 1900,
-      "note": "SKIPPED 2026-12-20: near-duplicate of two already-published pieces, cold-exposure-and-cognitive-function and cold-water-and-brain (same norepinephrine/alertness mechanism, same cold-shower-vs-plunge framing, same who-should-skip-it caveats). Needs a genuinely distinct angle before publishing, or should be dropped/merged."
+      "note": "SKIPPED 2026-12-21: near-duplicate of already-published cold-exposure-and-cognitive-function (same subject: cold showers/ice baths and cognitive/focus claims). Needs a genuinely distinct angle before publishing, or should be dropped/merged."
     },
     {
       "slug": "iron-deficiency-women",
@@ -4358,8 +4358,9 @@
       "title": "Menopause and Joint Pain: Why It Happens and What Helps",
       "kw": "menopause joint pain",
       "cat": "Women's Health",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2026-12-21"
     },
     {
       "slug": "valerian-root-for-sleep",

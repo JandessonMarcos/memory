@@ -204,7 +204,6 @@ footer{background:#0b1f3a;color:#cbd3dd;margin-top:28px;padding:24px 20px}
    bottles removed, SVG illustration thumbnails.
    ============================================================================ */
 .byline .av{display:none}                 /* byline: keep author name only */
-.ftc{display:none}                        /* top advertising-disclosure bar hidden (disclosure stays in footer) */
 .ico-grid{visibility:hidden}               /* 9-dot hidden but keeps grid slot so logo stays centered */
 .recbox{grid-template-columns:1fr}        /* recommendation/team box: image removed */
 .recbox>div:first-child{display:none}     /* hides the (now empty) image cell */
@@ -367,3 +366,10 @@ figure.inl .fig-credit{display:block;font-size:11px;color:#999;margin-top:2px}
 .rel-more ul{list-style:none;margin:0;padding:0}
 .rel-more li{border-bottom:1px solid #eef0f3}
 .rel-more a{display:block;padding:11px 0;font-weight:600;line-height:1.4}
+.brand-more{margin-top:32px;padding-top:20px;border-top:1px solid #e6e8ec}
+.brand-more h2{font-size:20px;margin:0 0 8px}
+.brand-more ul{list-style:none;margin:0;padding:0}
+.brand-more li{border-bottom:1px solid #eef0f3}
+.brand-more a{display:block;padding:11px 0;font-weight:600;line-height:1.4}
+.studies ul{padding-left:20px}
+.studies li{margin-bottom:12px}

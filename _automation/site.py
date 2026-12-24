@@ -279,6 +279,84 @@ def apply_related(posts):
     return changed
 
 
+# ---------------------------------------------------------------- brand pages
+# Branded pages stay out of "Keep reading" (they keep the reader on the offer),
+# so each one links to every other page about the SAME brand, and cites the
+# PubMed studies in brand-studies.json. Idempotent: rebuilt on every run.
+RE_BRAND = re.compile(r'\n?[ \t]*<section class="(?:brand-more|studies)">.*?</section>', re.S)
+RE_SRC = re.compile(r'(<div class="sources".*?<ul[^>]*>)(.*?)(\s*</ul>)', re.S)
+
+
+def brand_li(pmid, name):
+    return f'<li class="st"><a href="https://pubmed.ncbi.nlm.nih.gov/{pmid}/" rel="noopener" target="_blank">{esc(name)}</a></li>'
+
+
+def apply_brands(posts):
+    data = json.load(open("_automation/brand-studies.json", encoding="utf-8"))
+    by = {p["slug"]: p for p in posts}
+    fam = {k: sorted((s for s in by if any(m in s for m in b["match"])), key=lambda s: (s != b["review"], s)) for k, b in data["brands"].items()}
+    changed = 0
+    for sl in sorted(set(x for v in fam.values() for x in v)):
+        path = f"{sl}/index.html"
+        old = open(path, encoding="utf-8").read()
+        s = re.sub(r'<li class="st">.*?</li>', "", RE_BRAND.sub("", old), flags=re.S)
+        mine = [k for k in fam if sl in fam[k]]
+        blocks = ""
+        for k in mine:
+            b = data["brands"][k]
+            rest = [o for o in fam[k] if o != sl]
+            blocks += (f'\n  <section class="brand-more"><h2>More on {esc(b["name"])}</h2><ul>'
+                       + "".join(f'<li><a href="/{o}/">{esc(by[o]["title"])}</a></li>' for o in rest) + "</ul></section>")
+        picks = []
+        for k in mine:
+            st = data["brands"][k]["studies"]
+            if "side-effects" in sl:
+                st = [x for x in st if len(x) > 4] + [x for x in st if len(x) <= 4]
+            picks += [x[:2] for x in (st if len(mine) == 1 else st[:2])]
+        for k, v in data["extra"].items():
+            if "vs-" + k in sl:
+                picks = picks[:3] + v
+        if sl in [data["brands"][k]["review"] for k in mine]:
+            b = data["brands"][mine[0]]
+            sec = (f'<section class="studies"><h2 class="sec">Which studies did we check for {esc(b["name"])}?</h2><p>{esc(b["intro"])}</p><ul>'
+                   + "".join(f'<li><a href="https://pubmed.ncbi.nlm.nih.gov/{x[0]}/" rel="noopener" target="_blank">{esc(x[1])}</a>. {esc(x[2])}'
+                             + ("" if len(x) > 4 else f' <strong>On this label:</strong> {esc(x[3])}') + "</li>" for x in b["studies"]) + "</ul></section>")
+            m = re.search(r'\n[ \t]*<h2[^>]*>\s*Frequently asked questions', s)
+            if not m:
+                raise SystemExit(f"no FAQ anchor in {path}")
+            s = s[:m.start()].rstrip() + "\n    " + sec + "\n" + s[m.start():]
+        else:
+            seen = set()
+            lis = ""
+            for pm, name in picks:
+                if pm not in s and pm not in seen:
+                    seen.add(pm)
+                    lis += brand_li(pm, name)
+            if not RE_SRC.search(s):
+                raise SystemExit(f"no sources list in {path}")
+            s = RE_SRC.sub(lambda m: m.group(1) + m.group(2) + lis + m.group(3), s, count=1)
+        i = s.rindex("</article>")
+        s = s[:i].rstrip() + blocks + "\n  " + s[i:]
+        s = brand_schema(s, [data["brands"][k] for k in mine])
+        if s != old:
+            open(path, "w", encoding="utf-8").write(s)
+            changed += 1
+    return changed
+
+
+def brand_schema(s, brands):
+    """Tell search engines which product the article is about. No rating here."""
+    def fix(m):
+        d = json.loads(m.group(2))
+        for g in d.get("@graph", []):
+            if g.get("@type") == "Article":
+                about = [{"@type": "DietarySupplement", "name": b["name"], "activeIngredient": b["actives"]} for b in brands]
+                g["about"] = about[0] if len(about) == 1 else about
+                return m.group(1) + json.dumps(d, indent=2, ensure_ascii=False).replace("</", "<\\/") + m.group(3)
+        return m.group(0)
+    return re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', fix, s, flags=re.S)
+
+
 # ---------------------------------------------------------------- home pieces
 def img_tag(p, lazy=True, cls=""):
     if not p["img"]:
@@ -321,9 +399,9 @@ def feature(posts):
     if not p:
         return ""
     return (f'<a class="home-feature" href="{url(p)}"><div class="hf-img">{img_tag(p)}</div><div class="hf-body"><span class="hf-badge">&#9733; Editors\u2019 Pick</span>'
-            '<h2>The 5 Best Memory Support Formulas of 2026, Ranked &amp; Reviewed</h2>'
-            '<p>We compared the most talked-about memory formulas on ingredients, label transparency, price and money-back guarantee. See which one came out on top.</p>'
-            '<span class="pc-more">See the #1 pick &amp; full ranking &rarr;</span></div></a>')
+            '<h2>6 Best Memory Supplements of 2026, Compared by Label and Dose</h2>'
+            '<p>We put six labels next to the published studies: Memopezil, Neuriva, Alpha Brain, MemoHoney, VapoCept and Prevagen. See what each one gets right and wrong.</p>'
+            '<span class="pc-more">See the full comparison &rarr;</span></div></a>')
 
 
 TEST = ('<a class="test-banner" href="/memory-test/"><span class="tb-ico" aria-hidden="true">&#129504;</span><span class="tb-txt"><small>Free interactive tool</small>'
@@ -454,8 +532,9 @@ def main():
             continue
         changed += apply_chrome(p, head_html)
     related = apply_related(posts)
+    brands = apply_brands(posts)
     sitemap_add(topic_urls)
-    print(f"OK site: {len(posts)} posts, sections={','.join(active)}, chrome updated on {changed} pages, {len(topic_urls)} topic hubs, related links updated on {related}")
+    print(f"OK site: {len(posts)} posts, sections={','.join(active)}, chrome updated on {changed} pages, {len(topic_urls)} topic hubs, related links updated on {related}, brand pages on {brands}")
 
 
 if __name__ == "__main__":

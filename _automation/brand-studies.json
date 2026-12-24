@@ -1,0 +1,83 @@
+{
+ "_comment": "Studies cited on branded pages (site.py apply_brands). Every PMID was opened on PubMed on 2026-12-24. Add one only after reading its abstract. finding = what the paper reports; label = how the product's dose compares.",
+ "brands": {
+  "memopezil": {"name": "Memopezil", "review": "memopezil-review", "match": ["memopezil"],
+   "actives": ["Bacopa monnieri", "Rhodiola rosea", "L-theanine", "Panax ginseng", "Branched-chain amino acids"],
+   "intro": "No trial has tested Memopezil itself, so these are studies of its ingredients. We list the ones that disappointed too.",
+   "studies": [
+    ["22747190", "Pase et al., 2012, review of bacopa trials", "Six 12-week trials used 300 to 450 mg of extract a day. Bacopa beat placebo on 9 of 17 tests of free recall, with little evidence for other thinking skills.", "Memopezil has 200 mg, below every dose in that review."],
+    ["20590480", "Morgan and Stevens, 2010, bacopa in older adults", "In 81 people who finished, 300 mg a day improved verbal learning and delayed recall. It also caused more cramps, nausea and frequent stools than placebo.", "Same herb at two-thirds of the dose. Expect a smaller effect, if any."],
+    ["31623400", "Hidese et al., 2019, L-theanine", "Four weeks at 200 mg a day improved verbal fluency and executive function scores in healthy adults. A tablet supplier was involved.", "Memopezil has 100 mg, half of that."],
+    ["22643043", "Ishaque et al., 2012, rhodiola review", "Three of five randomized trials on mental fatigue were positive, but every study had a high or unclear risk of bias. The authors call the evidence contradictory.", "The 100 mg dose is at the low end of what's been tested."],
+    ["21154383", "Geng et al., 2010, Cochrane review of ginseng", "The reviewers found no convincing evidence that ginseng improves thinking in healthy people.", "At 90 mg, we count it as a minor extra."]]},
+  "memohoney": {"name": "MemoHoney", "review": "memohoney-review", "match": ["memohoney"],
+   "actives": ["L-arginine", "L-citrulline", "Beta-alanine", "Niacin", "Ginkgo biloba", "Bacopa monnieri", "Astaxanthin", "Blueberry"],
+   "intro": "No trial has tested MemoHoney itself. These are studies of its ingredients, including the ones that don't help its case.",
+   "studies": [
+    ["22747190", "Pase et al., 2012, review of bacopa trials", "Six 12-week trials used 300 to 450 mg of extract a day. Bacopa beat placebo on 9 of 17 tests of free recall.", "MemoHoney lists bacopa without an amount, so you can't compare it."],
+    ["23001963", "Laws et al., 2012, meta-analysis of ginkgo", "Across 13 memory datasets and 1,132 healthy people, the effect of ginkgo on memory was close to zero.", "The ginkgo amount isn't printed either."],
+    ["36972800", "Wood et al., 2023, wild blueberry powder", "In 61 adults aged 65 to 80, 26 grams of powder a day for 12 weeks improved immediate recall. Blood flow in the brain didn't change.", "A capsule can't hold anything near 26 grams."],
+    ["34967840", "Shiraseb et al., 2022, meta-analysis of arginine", "Arginine lowered blood pressure, with an effective dose of at least 4 grams a day for the top number.", "MemoHoney's two arginine lines add up to 400 mg."]]},
+  "vapocept": {"name": "VapoCept", "review": "vapocept-review", "match": ["vapocept"],
+   "actives": ["Glucosamine sulfate", "Ginkgo biloba", "Turmeric", "Lutein", "Green tea extract", "Bamboo extract"],
+   "intro": "No trial has tested VapoCept itself. These are the studies we compared its label with.",
+   "studies": [
+    ["20040554", "Snitz et al., 2009, ginkgo and cognitive decline", "Older adults taking 120 mg of ginkgo twice daily declined at the same rate as those on placebo, in memory and in every other area tested.", "VapoCept has 100 mg a day of a different, non-standardized extract."],
+    ["23001963", "Laws et al., 2012, meta-analysis of ginkgo", "In healthy people, the effect on memory was close to zero whatever the dose or length of the trial.", "This is the strongest argument against buying it for memory alone."],
+    ["28695791", "Lindbergh et al., 2018, lutein and zeaxanthin", "In 44 older adults, 12 mg a day for a year seemed to buffer decline on a verbal learning task.", "VapoCept supplies about 1.25 mg of lutein."],
+    ["29246725", "Small et al., 2018, curcumin", "Forty adults took a high-absorption curcumin, 90 mg twice daily, or placebo for 18 months. Memory and attention scores improved with curcumin.", "VapoCept has 50 mg of plain turmeric extract."],
+    ["21923430", "Kellermann and Kloft, 2011, ginkgo and bleeding", "Pooled lab results didn't show a higher bleeding risk with standardized ginkgo. That isn't a green light if you take a blood thinner: ask first.", "Safety", "safety"]]},
+  "vigor-boost": {"name": "Vigor Boost", "review": "vigor-boost-review", "match": ["vigor-boost"],
+   "actives": ["Muira puama", "Ashwagandha", "Maca", "Catuaba", "Green tea extract", "Caffeine", "L-arginine", "Tribulus terrestris", "Horny goat weed"],
+   "intro": "No trial has tested the finished gummy. Its nine ingredients share 82 mg, so keep that number in mind as you read the doses below.",
+   "studies": [
+    ["40582043", "Mutha et al., 2025, ashwagandha", "Healthy men took 300 mg of root extract twice daily for eight weeks. Scores for desire and orgasmic function rose more than with placebo.", "That's 600 mg a day of one herb, seven times the whole blend."],
+    ["20691074", "Shin et al., 2010, maca review", "Four small trials gave limited support for sexual desire and function. The authors said the studies were too few and too small for firm conclusions.", "The maca amount isn't printed."],
+    ["24630840", "Santos et al., 2014, tribulus", "Men took 800 mg a day for 30 days. The result was no better than placebo for erections or testosterone.", "Evidence against this ingredient, even at a high dose."],
+    ["30770070", "Rhim et al., 2019, arginine", "Benefits in men with mild to moderate problems were seen at 1,500 to 5,000 mg a day.", "Not possible inside an 82 mg blend."]]},
+  "horse-boost": {"name": "HorseBoost", "review": "horse-boost-review", "match": ["horse-boost"],
+   "actives": ["Muira puama", "Maca", "Catuaba", "Green tea extract", "Caffeine", "Ashwagandha", "L-arginine", "Tribulus terrestris", "Horny goat weed"],
+   "intro": "Nobody has published a trial of this gummy. We checked its best-known ingredients one at a time against its 82 mg blend.",
+   "studies": [
+    ["20691074", "Shin et al., 2010, maca review", "Four small trials, two of them positive for desire or sexual function in healthy adults. Limited evidence, the authors concluded.", "HorseBoost doesn't say how much maca it has."],
+    ["40582043", "Mutha et al., 2025, ashwagandha", "Eight weeks at 600 mg a day improved desire and orgasmic function scores in healthy men.", "One herb in that trial weighed more than seven whole gummy blends."],
+    ["30770070", "Rhim et al., 2019, arginine", "The positive trials used 1,500 to 5,000 mg a day.", "Arginine is one of nine ingredients sharing 82 mg."],
+    ["24630840", "Santos et al., 2014, tribulus", "At 800 mg a day for 30 days, tribulus did no better than placebo.", "We give this ingredient no weight."]]},
+  "gumitide": {"name": "Gumitide", "review": "gumitide-review", "match": ["gumitide"],
+   "actives": ["Apple cider vinegar", "Beta-hydroxybutyrate salts"],
+   "intro": "There's no trial of Gumitide. Two bodies of research are borrowed to sell it, and both used far larger doses.",
+   "studies": [
+    ["19661687", "Kondo et al., 2009, vinegar", "Adults with obesity who drank 15 or 30 ml of vinegar daily for 12 weeks ended up lighter than the placebo group.", "Those drinks held 750 to 1,500 mg of acetic acid. Gumitide's full blend is 525 mg."],
+    ["37327753", "Yu et al., 2023, ketone supplements", "Thirty studies show ketone supplements raise blood ketones and lower glucose for a short time, and the effect grows with the dose. Weight loss wasn't what they measured.", "A share of 525 mg is tiny next to those doses."]]},
+  "jellytide": {"name": "JellyTide", "review": "jellytide-review", "match": ["jellytide"],
+   "actives": ["Apple cider vinegar", "Beta-hydroxybutyrate salts"],
+   "intro": "JellyTide hasn't been tested in a published trial. This is the research behind its two actives.",
+   "studies": [
+    ["37327753", "Yu et al., 2023, ketone supplements", "A pooled look at 30 studies found higher blood ketones and lower glucose for a few hours after a dose. It didn't measure fat loss.", "JellyTide doesn't print its BHB amount."],
+    ["19661687", "Kondo et al., 2009, vinegar", "Twelve weeks of 15 to 30 ml of vinegar a day led to modestly lower weight and waist size than placebo.", "Those drinks held 750 to 1,500 mg of acetic acid. JellyTide's two actives total 525 mg."]]},
+  "sodaslim": {"name": "SodaSlim", "review": "sodaslim-review", "match": ["sodaslim"],
+   "actives": ["Chicory root inulin", "Resistant potato starch", "Bifidobacterium infantis", "Clostridium butyricum", "Akkermansia muciniphila"],
+   "intro": "SodaSlim has no trial of its own. Its fiber and one of its probiotics do have human research.",
+   "studies": [
+    ["39313030", "Reimer et al., 2024, meta-analysis of chicory inulin", "Across 32 trials, chicory fiber lowered body weight by about 1 kg (2 lb) more than placebo.", "Trials of this fiber generally use grams a day. SodaSlim has 211 mg."],
+    ["31263284", "Depommier et al., 2019, Akkermansia", "In a small pilot, the pasteurized bacteria improved insulin sensitivity. Weight fell slightly, but that change could be chance.", "SodaSlim doesn't print how much Akkermansia it has."]]},
+  "blood-pril": {"name": "Blood Pril", "review": "blood-pril-review", "match": ["blood-pril"],
+   "actives": ["L-arginine HCl", "L-arginine alpha-ketoglutarate", "L-citrulline malate"],
+   "intro": "Blood Pril has no published trial. Its two amino acids do, at doses of several grams.",
+   "studies": [
+    ["22137067", "Dong et al., 2011, meta-analysis of arginine", "Eleven trials used 4 to 24 grams a day. On average, blood pressure fell by about 5 points on top and 3 on the bottom.", "Two capsules of Blood Pril give 1 gram of three ingredients combined."],
+    ["34967840", "Shiraseb et al., 2022, larger arginine meta-analysis", "The dose needed to move the top number was at least 4 grams a day.", "Four times the full Blood Pril serving."],
+    ["30284051", "Mirenayat et al., 2018, meta-analysis of citrulline", "Pooling five interventions, citrulline didn't significantly change blood pressure.", "The third ingredient has the weakest case."]]},
+  "sugar-reset": {"name": "Sugar Reset", "review": "sugar-reset-review", "match": ["sugar-reset"],
+   "actives": ["Chromium", "Gymnema sylvestre", "African mango", "Panax ginseng", "Green tea extract", "Guarana", "Grape seed extract"],
+   "intro": "Sugar Reset has never been studied as a product. Two of its ingredients have pooled research in people with type 2 diabetes, and neither replaces treatment.",
+   "studies": [
+    ["32730903", "Asbaghi et al., 2020, meta-analysis of chromium", "Chromium lowered fasting glucose and A1C on average in 28 studies, but results differed wildly from one study to the next.", "Sugar Reset has 0.7 mcg, about 2% of a day's needs for a man."],
+    ["34467577", "Devangan et al., 2021, meta-analysis of gymnema", "Ten studies with 419 people showed lower glucose after gymnema than before it. That's a weaker design than a comparison with placebo.", "Here gymnema shares 200 mg with 21 other ingredients."]]}
+ },
+ "extra": {
+  "prevagen": [["26878676", "Moran et al., 2016, the company trial of apoaequorin"]],
+  "neuriva": [["21103034", "Kato-Kataoka et al., 2010, phosphatidylserine trial"], ["23312069", "Reyes-Izquierdo et al., 2013, coffee fruit extract and BDNF"]],
+  "alpha-brain": [["26876224", "Solomon et al., 2016, Alpha Brain trial"]]
+ }
+}

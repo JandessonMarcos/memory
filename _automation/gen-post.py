@@ -93,13 +93,13 @@ src="https://www.facebook.com/tr?id=831503250016369&ev=PageView&noscript=1"/></n
 <header class="header">
   <div class="header-inner">
     <button class="ico-grid" aria-label="Menu"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
-    <a class="logo" href="../index.html">Memory <span>Lab</span></a>
+    <a class="logo" href="/">Memory <span>Lab</span></a>
     <button class="ico-search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></button>
   </div>
 </header>
 <nav class="topnav">
   <div class="topnav-inner">
-    <a href="../index.html">Home</a><a href="../best-memory-supplements-2026/">Reviews</a>
+    <a href="/">Home</a><a href="../best-memory-supplements-2026/">Reviews</a>
     <a href="../memory-basics/">Memory</a><a href="../foods-and-habits-for-memory/">Aging Well</a>
     <a href="../citicoline-for-memory/">Ingredients</a><a href="../about/">About</a>
   </div>
@@ -107,7 +107,7 @@ src="https://www.facebook.com/tr?id=831503250016369&ev=PageView&noscript=1"/></n
 
 <main>
   <article class="article">
-    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">&rsaquo;</span><a href="@@cat_href@@">@@cat_label@@</a><span class="sep">&rsaquo;</span><span class="current">@@crumb@@</span></div>
+    <div class="breadcrumb"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="@@cat_href@@">@@cat_label@@</a><span class="sep">&rsaquo;</span><span class="current">@@crumb@@</span></div>
 
     <span class="cat">@@cat@@ &middot; Updated <span id="upd">2026</span></span>
     <h1 class="headline">@@h1_a@@<span class="hl">@@h1_b@@</span></h1>

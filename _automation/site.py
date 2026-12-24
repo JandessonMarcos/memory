@@ -19,7 +19,7 @@ The home is no longer edited by hand: newest post = lead story, sections fill
 themselves by category. To add a section, add it to CATS and map the queue's
 `cat` value in CAT_MAP.
 """
-import glob, html, json, os, re
+import collections, glob, html, json, math, os, re
 
 try:
     from PIL import Image
@@ -193,12 +193,95 @@ def apply_chrome(path, head):
         if not re.search(r"/ (CC0|Public domain)</p>$", credit, re.I):
             credit = credit.replace('<p class="img-credit">Photo:', '<p class="img-credit end">Image:', 1)
             s = s.replace("</article>", "  " + credit + "\n  </article>", 1)
+    # /index.html answers with a redirect: link the home by its real address
+    s = re.sub(r'href="(?:\.\./|/)?index\.html"', 'href="/"', s)
     if SCRIPT not in s:
         s = s.replace("</body>", SCRIPT + "\n</body>", 1)
     if s != o:
         open(path, "w", encoding="utf-8").write(s)
         return True
     return False
+
+
+# ---------------------------------------------------------------- related links
+# Every editorial article ends with links to its closest siblings, balanced so
+# each one also RECEIVES at least REL_MIN_IN links from inside other articles.
+# Before 2026-12-24 half of the articles were linked only from a hub.
+# Product pages are left out on both sides: they keep the reader on the offer.
+REL_OUT, REL_MIN_IN, REL_MAX = 4, 4, 8
+RE_REL = re.compile(r'\n?[ \t]*<section class="rel-more">.*?</section>', re.S)
+STOP = set("the and for with that this your you are from have has can not but what how why does its into when who will more than may most about which their they them been also some one two there these those only just very much many such other over after before being because while where any all per day days your each our out use used using people help helps study studies research evidence memory lab doctor health".split())
+
+
+def article_links(slug, s):
+    m = re.search(r"<article\b.*?</article>", s, re.S)
+    out = set()
+    for h in re.findall(r'<a\b[^>]*?href="([^"]+)"', m.group(0) if m else ""):
+        h = h.replace(SITE, "")
+        h = re.sub(r"^\.\./", "/", h).split("#")[0].split("?")[0]
+        if h.startswith("/"):
+            out.add(h.strip("/"))
+    out.discard(slug)
+    return out
+
+
+def pick_related(posts, pages):
+    eds = sorted((p for p in posts if not is_product_page(p) and p["slug"] not in NO_ASIDE), key=lambda p: (p["date"], p["slug"]))
+    vec, df = {}, collections.Counter()
+    for p in eds:
+        body = re.search(r"<article\b.*?</article>", pages[p["slug"]], re.S).group(0)
+        body = re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", body, flags=re.S)
+        words = lambda t: [w for w in re.findall(r"[a-z][a-z0-9-]{2,}", html.unescape(t).lower()) if w not in STOP]
+        c = collections.Counter(words(body))
+        for w in words(p["title"] + " " + p["slug"].replace("-", " ")):
+            c[w] += 12
+        vec[p["slug"]] = c
+        df.update(c.keys())
+    n = len(eds)
+    inv = collections.defaultdict(list)
+    for sl, c in vec.items():
+        v = {w: (1 + math.log(k)) * math.log(n / df[w]) for w, k in c.items() if 1 < df[w] < n * 0.4}
+        norm = math.sqrt(sum(x * x for x in v.values())) or 1
+        vec[sl] = {w: x / norm for w, x in v.items()}
+        for w, x in vec[sl].items():
+            inv[w].append((sl, x))
+    cat = {p["slug"]: p["cat"] for p in eds}
+    near = {}
+    for sl, v in vec.items():
+        sc = collections.Counter()
+        for w, x in v.items():
+            for o, y in inv[w]:
+                sc[o] += x * y
+        sc.pop(sl, None)
+        near[sl] = [o for o, _ in sorted(((o, x * (1.25 if cat[o] == cat[sl] else 1)) for o, x in sc.items()), key=lambda t: (-t[1], t[0]))]
+    linked = {sl: article_links(sl, pages[sl]) for sl in vec}
+    rel = {sl: [o for o in near[sl] if o not in linked[sl]][:REL_OUT] for sl in vec}
+    got = collections.Counter(o for sl in vec for o in linked[sl] | set(rel[sl]))
+    for sl in sorted(vec, key=lambda x: (got[x], x)):
+        for src in near[sl]:
+            if got[sl] >= REL_MIN_IN:
+                break
+            if len(rel[src]) < REL_MAX and sl not in rel[src] and sl not in linked[src]:
+                rel[src].append(sl)
+                got[sl] += 1
+    return rel
+
+
+def apply_related(posts):
+    pages = {p["slug"]: RE_REL.sub("", open(f'{p["slug"]}/index.html', encoding="utf-8").read()) for p in posts}
+    rel, by = pick_related(posts, pages), {p["slug"]: p for p in posts}
+    changed = 0
+    for sl, s in pages.items():
+        if rel.get(sl):
+            block = ('\n  <section class="rel-more"><h2>Keep reading</h2><ul>'
+                     + "".join(f'<li><a href="/{o}/">{esc(by[o]["title"])}</a></li>' for o in rel[sl]) + "</ul></section>")
+            i = s.rindex("</article>")
+            s = s[:i].rstrip() + block + "\n  " + s[i:]
+        path = f"{sl}/index.html"
+        if s != open(path, encoding="utf-8").read():
+            open(path, "w", encoding="utf-8").write(s)
+            changed += 1
+    return changed
 
 
 # ---------------------------------------------------------------- home pieces
@@ -396,10 +479,11 @@ def main():
         if p.split("/")[0] in ("topics",):
             continue
         changed += apply_chrome(p, head_html)
+    related = apply_related(posts)
     latest = [{"t": p["title"], "u": url(p), "c": CAT_LABEL[p["cat"]], "i": "/" + p["img"] if p["img"] else ""} for p in posts[:8]]
     json.dump(latest, open("assets/latest.json", "w"), ensure_ascii=False)
     sitemap_add(topic_urls)
-    print(f"OK site: {len(posts)} posts, sections={','.join(active)}, chrome updated on {changed} pages, {len(topic_urls)} topic hubs")
+    print(f"OK site: {len(posts)} posts, sections={','.join(active)}, chrome updated on {changed} pages, {len(topic_urls)} topic hubs, related links updated on {related}")
 
 
 if __name__ == "__main__":

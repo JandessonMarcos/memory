@@ -473,3 +473,10 @@ figure.inl .fig-credit{display:block;font-size:11px;color:#999;margin-top:2px}
 .pack-opt .po-img{width:100%;max-width:132px;height:96px;object-fit:contain;display:block;margin:0 auto 2px;filter:drop-shadow(0 5px 9px rgba(0,0,0,.18))}
 .pack-opt.best .po-img{max-width:150px;height:104px}
 @media(max-width:559px){.pack-opt .po-img,.pack-opt.best .po-img{max-width:112px;height:82px}}
+
+/* related articles at the end of a post (site.py) */
+.rel-more{margin-top:32px;padding-top:20px;border-top:1px solid #e6e8ec}
+.rel-more h2{font-size:20px;margin:0 0 8px}
+.rel-more ul{list-style:none;margin:0;padding:0}
+.rel-more li{border-bottom:1px solid #eef0f3}
+.rel-more a{display:block;padding:11px 0;font-weight:600;line-height:1.4}

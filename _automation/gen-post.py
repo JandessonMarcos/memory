@@ -171,32 +171,17 @@ RECBOX = '''    <!-- inline recommendation -->
       <div>
         <span class="rb-badge">&#9733; Editors' #1 pick</span>
         <h4>The memory formula we rate highest in 2026</h4>
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span style="color:#666;font-weight:700;font-size:12px">9.6/10</span></div>
-        <p>One formula combined a fully transparent, clinically-dosed label &mdash; citicoline, bacopa, phosphatidylserine and B-vitamins &mdash; with a 60-day guarantee.</p>
+        <p>Five ingredients with every dose printed on the label: BCAAs, bacopa monnieri, rhodiola, L-theanine and panax ginseng. No stimulants, and a 60-day money-back guarantee. Not every dose reaches the amounts used in studies, and our comparison shows which ones do.</p>
         <a class="buy-btn sm buy-link" data-rank="1" href="#">See Today's Price &rarr;</a>
-        <div style="margin-top:8px;font-size:13px"><a href="../best-memory-supplements-2026/">Read our full Top 5 review &rarr;</a></div>
+        <div style="margin-top:8px;font-size:13px"><a href="../best-memory-supplements-2026/">Read our full comparison &rarr;</a></div>
       </div>
     </div>
 '''
 
-
-# Variant for branded review/comparison pages. The generic RECBOX above names a
-# different ingredient list ("citicoline, bacopa, phosphatidylserine and
-# B-vitamins"), which contradicts the article on any page that prints the real
-# 5-ingredient panel. Branded pages use this one instead.
-RECBOX_BRAND = '''    <!-- inline recommendation (branded page) -->
-    <div class="recbox">
-      <div><div class="bottle xs"><div class="cap"></div><div class="body"><div class="label"><b>MEMORY<br>COMPLEX</b><div class="ln"></div><div class="ln"></div></div></div></div></div>
-      <div>
-        <span class="rb-badge">&#9733; Editors' #1 pick</span>
-        <h4>The memory formula we rate highest in 2026</h4>
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span style="color:#666;font-weight:700;font-size:12px">9.6/10</span></div>
-        <p>Five studied botanicals and amino acids in one label, bacopa and rhodiola among them, backed by a 60-day money-back guarantee.</p>
-        <a class="buy-btn sm buy-link" data-rank="1" href="#">See Today's Price &rarr;</a>
-        <div style="margin-top:8px;font-size:13px"><a href="../best-memory-supplements-2026/">Read our full Top 5 review &rarr;</a></div>
-      </div>
-    </div>
-'''
+# The box describes the product its button opens (/go/memopezil/). Its facts come
+# from that label: never list an ingredient that is not on it, and never show a
+# score that differs from the one in memopezil-review/.
+RECBOX_BRAND = RECBOX
 
 # Branded pages (spec "brand"). MemoHoney buttons use a.buy-link-mhny, wired by
 # assets/cta-mhny.js to /go/memohoney/; Memopezil keeps a.buy-link (cta.js).
@@ -444,7 +429,7 @@ def render(slug):
     else:
         buy_cls = BRANDS[brand]["cls"] if brand else "buy-link"
         final_btn = (f'See {BRANDS[brand]["name"]}\'s official price &rarr;' if brand
-                     else "See the Top 5 Memory Formulas &rarr;")
+                     else "See Our Top Pick's Price &rarr;")
         final_block = (
             '    <!-- final CTA -->\n'
             '    <div class="final">\n'

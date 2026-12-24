@@ -62,8 +62,8 @@
     ["Should I take folate or methylfolate?", "For most people, standard folic acid raises blood folate effectively. Methylfolate is the active form and may suit people with documented MTHFR variants, but the broad claim that everyone needs it is not well supported. Discuss it with your doctor if you have a known variant."],
     ["Can folate supplements hide a B12 deficiency?", "Yes, and this is the main reason not to take high-dose folate without checking B12. Folate can correct the anaemia that B12 deficiency causes while the associated nerve damage continues untreated. Both should be measured together."]
   ],
-  "final_h": "Covering the B-vitamins your memory relies on?",
-  "final_p": "Folate works alongside B12 and B6, and the best memory formulas dose all three properly. See which ones our editors rate highest for 2026.",
+  "final_h": "Looking after your memory?",
+  "final_p": "Folate works alongside B12 and B6, and a blood test can show if you are low. Our top-rated memory formula does not contain B vitamins; it uses bacopa, rhodiola and L-theanine.",
   "sources": [
     ["NIH Office of Dietary Supplements: Folate", "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"],
     ["Harvard Health: Memory", "https://www.health.harvard.edu/topics/memory"],

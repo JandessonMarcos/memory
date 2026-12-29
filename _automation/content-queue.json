@@ -4286,9 +4286,10 @@
       "title": "Social Isolation and Brain Health: Why Connection Matters",
       "kw": "social isolation brain health",
       "cat": "Brain Health",
-      "status": "pending",
+      "status": "done",
       "words": 1900,
-      "note": "SKIPPED 2026-12-21: near-duplicate of already-published loneliness-and-cognitive-decline, which already distinguishes social isolation from loneliness and covers the same mechanisms (sleep, cognitive stimulation) and the same NIA/Lancet framing. Needs a genuinely distinct angle before publishing, or should be dropped/merged."
+      "note": "SKIPPED 2026-12-21: near-duplicate of already-published loneliness-and-cognitive-decline, which already distinguishes social isolation from loneliness and covers the same mechanisms (sleep, cognitive stimulation) and the same NIA/Lancet framing. Needs a genuinely distinct angle before publishing, or should be dropped/merged.",
+      "published": "2026-12-29"
     },
     {
       "slug": "finasteride-side-effects",
@@ -4412,9 +4413,10 @@
       "title": "Episodic vs. Semantic Memory: What's the Difference?",
       "kw": "episodic vs semantic memory",
       "cat": "Memory",
-      "status": "pending",
+      "status": "done",
       "words": 1900,
-      "note": "SKIPPED 2026-12-25: article was written and passed all content gates, but the thinking-memory and senior-aging image pool themes are fully exhausted (0 unused entries), and Openverse is blocked in the cloud sandbox. source-image.py fell back to an unrelated food-nutrition (blueberry) photo. Left pending rather than ship a mismatched hero on a Memory-pillar page with a recbox pitch. Needs build-pool.py run locally to refill thinking-memory/senior-aging before this can publish with an on-topic image."
+      "note": "SKIPPED 2026-12-25: article was written and passed all content gates, but the thinking-memory and senior-aging image pool themes are fully exhausted (0 unused entries), and Openverse is blocked in the cloud sandbox. source-image.py fell back to an unrelated food-nutrition (blueberry) photo. Left pending rather than ship a mismatched hero on a Memory-pillar page with a recbox pitch. Needs build-pool.py run locally to refill thinking-memory/senior-aging before this can publish with an on-topic image.",
+      "published": "2026-12-29"
     },
     {
       "slug": "proust-effect-smell-and-memory",
@@ -4485,8 +4487,9 @@
       "title": "Plantar Fasciitis Relief: Exercises That Actually Help",
       "kw": "plantar fasciitis relief exercises",
       "cat": "Joints & Mobility",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2026-12-29"
     },
     {
       "slug": "low-sperm-count-causes",

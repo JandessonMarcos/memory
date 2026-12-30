@@ -4461,7 +4461,8 @@
       "kw": "tip of the tongue phenomenon",
       "cat": "Memory",
       "status": "pending",
-      "words": 1900
+      "words": 1900,
+      "note": "SKIPPED 2026-12-30: near-duplicate of already-published tip-of-the-tongue/ (same phenomenon, same word-retrieval-failure angle). Needs a genuinely distinct angle before publishing, or should be dropped/merged."
     },
     {
       "slug": "doorway-effect-forgetting",
@@ -4496,24 +4497,27 @@
       "title": "Low Sperm Count: Common Causes and What Helps",
       "kw": "low sperm count causes",
       "cat": "Men's Health",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2026-12-30"
     },
     {
       "slug": "nostalgia-and-brain-health",
       "title": "Nostalgia and Brain Health: Surprising Psychological Benefits",
       "kw": "nostalgia and brain health",
       "cat": "Brain Health",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2026-12-30"
     },
     {
       "slug": "aerobic-vs-resistance-exercise-memory",
       "title": "Aerobic vs. Resistance Exercise: Which Helps Memory More?",
       "kw": "aerobic vs resistance exercise memory",
       "cat": "Brain Health",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2026-12-30"
     },
     {
       "slug": "pcos-symptoms-and-management",

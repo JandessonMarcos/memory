@@ -4524,17 +4524,19 @@
       "title": "PCOS Symptoms: What to Know and How It's Managed",
       "kw": "pcos symptoms",
       "cat": "Women's Health",
-      "status": "pending",
+      "status": "done",
       "words": 1900,
-      "angle": "Educational overview of symptoms and general management approaches (lifestyle, medical options at a high level). Hedge, no diagnostic claims, send readers to a doctor/gynecologist for actual diagnosis and treatment."
+      "angle": "Educational overview of symptoms and general management approaches (lifestyle, medical options at a high level). Hedge, no diagnostic claims, send readers to a doctor/gynecologist for actual diagnosis and treatment.",
+      "published": "2026-12-31"
     },
     {
       "slug": "plant-based-protein-sources-complete",
       "title": "Plant-Based Protein Sources: A Complete Guide",
       "kw": "plant based protein sources",
       "cat": "Nutrition",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2026-12-31"
     },
     {
       "slug": "sleep-divorce-separate-bedrooms",
@@ -4560,15 +4562,17 @@
       "kw": "reading fiction brain health",
       "cat": "Brain Health",
       "status": "pending",
-      "words": 1900
+      "words": 1900,
+      "note": "SKIPPED 2026-12-31: discovered at publish time to be a near-duplicate of already-published reading-and-brain-health/ (same brain-mechanics, dementia-risk, fiction-vs-nonfiction, how-much-reading, format-comparison angles). That existing article is missing from assets/search-index.json, which is why earlier duplicate checks missed it. Needs a genuinely distinct angle before publishing, or should be dropped/merged."
     },
     {
       "slug": "coffee-and-heart-health",
       "title": "Coffee and Heart Health: What the Evidence Shows",
       "kw": "coffee and heart health",
       "cat": "Heart Health",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2026-12-31"
     },
     {
       "slug": "gut-brain-axis-explained",

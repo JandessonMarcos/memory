@@ -1910,7 +1910,7 @@
    "attribution": "Ahmed Mo Abd Elaaty / Wikimedia Commons",
    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Two_friends_sitting_together%2C_chatting_and_laughing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "descurl": "https://commons.wikimedia.org/wiki/File:Two_friends_sitting_together,_chatting_and_laughing.jpg",
-   "used_by": "__disqualified__",
+   "used_by": null,
    "disqualified": "manual visual audit 2026-09-01: person in distress, dignity"
   },
   {
@@ -1923,7 +1923,7 @@
    "attribution": "Saddam19 / Wikimedia Commons",
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Two_friends_together_at_Bandstand_Promenade_in_2014..jpg/1280px-Two_friends_together_at_Bandstand_Promenade_in_2014..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "descurl": "https://commons.wikimedia.org/wiki/File:Two_friends_together_at_Bandstand_Promenade_in_2014..jpg",
-   "used_by": "__disqualified__",
+   "used_by": null,
    "disqualified": "manual visual audit 2026-09-01: off-topic, distant"
   },
   {
@@ -2948,7 +2948,7 @@
    "attribution": "Unknown / Wikimedia Commons",
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/A_family_sitting_round_the_dinner_table%2C_the_mother_serving_Wellcome_V0047937.jpg/1280px-A_family_sitting_round_the_dinner_table%2C_the_mother_serving_Wellcome_V0047937.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "descurl": "https://commons.wikimedia.org/wiki/File:A_family_sitting_round_the_dinner_table,_the_mother_serving_Wellcome_V0047937.jpg",
-   "used_by": "__disqualified__",
+   "used_by": null,
    "disqualified_reason": "engraving"
   },
   {
@@ -4214,7 +4214,7 @@
    "attribution": "New Jersey National Guard / Openverse (Flickr)",
    "src": "https://live.staticflickr.com/65535/54406646267_39796424b4_b.jpg",
    "descurl": "https://www.flickr.com/photos/64672857@N02/54406646267",
-   "used_by": "__disqualified__",
+   "used_by": null,
    "reason": "military uniform"
   },
   {
@@ -7290,7 +7290,7 @@
    "attribution": "edenpictures / Openverse (Flickr)",
    "src": "https://live.staticflickr.com/65535/51299672620_17f0c7872f_b.jpg",
    "descurl": "https://www.flickr.com/photos/10485077@N06/51299672620",
-   "used_by": null
+   "used_by": "life-review-reminiscence-therapy"
   },
   {
    "file": "social-connection-15.jpg",
@@ -7725,7 +7725,7 @@
    "attribution": "Clem Onojeghuo / StockSnap",
    "src": "https://cdn.stocksnap.io/img-thumbs/960w/HJ2CMOXYMM.jpg",
    "descurl": "https://stocksnap.io/photo/leaves-green-HJ2CMOXYMM",
-   "used_by": null
+   "used_by": "cpap-alternatives-mild-sleep-apnea"
   },
   {
    "file": "food-nutrition-50.jpg",
@@ -7809,7 +7809,7 @@
    "attribution": "Guillaume Paumier / Wikimedia Commons",
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Bread_for_canap%C3%A9s_at_the_SF_Chronicle_Wine_competition_Public_tasting_2010-02-20.jpg/1280px-Bread_for_canap%C3%A9s_at_the_SF_Chronicle_Wine_competition_Public_tasting_2010-02-20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "descurl": "https://commons.wikimedia.org/wiki/File:Bread_for_canap%C3%A9s_at_the_SF_Chronicle_Wine_competition_Public_tasting_2010-02-20.jpg",
-   "used_by": null
+   "used_by": "magnesium-and-energy-levels"
   },
   {
    "file": "food-nutrition-55.jpg",

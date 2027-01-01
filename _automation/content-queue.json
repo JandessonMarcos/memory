@@ -4580,15 +4580,17 @@
       "kw": "gut brain axis explained",
       "cat": "Gut Health",
       "status": "pending",
-      "words": 1900
+      "words": 1900,
+      "note": "SKIPPED 2027-01-01: near-duplicate of already-published gut-brain-connection/ (same gut-brain axis mechanism: vagus nerve, microbiome, neurotransmitters, probiotics), which search-index.json does not list (predates it), so it was missed in the initial duplicate check. Needs a genuinely distinct angle before publishing, or should be dropped/merged."
     },
     {
       "slug": "magnesium-and-energy-levels",
       "title": "Magnesium and Energy Levels: Is There a Real Link?",
       "kw": "magnesium and energy levels",
       "cat": "Energy & Metabolism",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2027-01-01"
     },
     {
       "slug": "birdwatching-and-cognitive-health",
@@ -4603,8 +4605,9 @@
       "title": "Reminiscence Therapy: How Life Review Helps Memory Care",
       "kw": "reminiscence therapy memory",
       "cat": "Aging Well",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2027-01-01"
     },
     {
       "slug": "shoulder-impingement-exercises",
@@ -4661,8 +4664,9 @@
       "title": "CPAP Alternatives for Mild Sleep Apnea: What Helps",
       "kw": "cpap alternatives mild sleep apnea",
       "cat": "Sleep",
-      "status": "pending",
-      "words": 1900
+      "status": "done",
+      "words": 1900,
+      "published": "2027-01-01"
     },
     {
       "slug": "exercise-and-cholesterol-levels",

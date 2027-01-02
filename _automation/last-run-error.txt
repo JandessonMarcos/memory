@@ -1,0 +1,132 @@
+Routine blocked: 2027-01-02 11:32 UTC
+
+BLOCKER: No article could get a real, on-topic hero image. Image pool is
+critically exhausted (only 6 distinct photos left across 16 themes, none
+matching today's topics) and Openverse is network-blocked in this sandbox.
+Per the RUNBOOK's hard rule ("Do NOT publish an imageless article", and
+never an off-topic/synthetic one either), nothing was published today.
+
+--- Environment check (not the blocker) ---
+$ python3 -c "import PIL, PIL.Image; print(PIL.__version__)"
+13.0.0
+Pillow imports fine. This is not a Pillow failure.
+
+--- Network check: Openverse is blocked in this sandbox (expected/known) ---
+Every source-image.py call below failed identically with:
+  query err (<query>/cc0,pdm): <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
+  query err (<query>/by,by-sa): <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
+  MISS <slug>  (openverse: no real photo passed)
+[agent-proxy] 8 connections through the agent proxy failed:
+  - api.openverse.org:443 — connect_rejected, HTTP 403 (this session's network settings don't allow this host) x8
+This matches the RUNBOOK's documented, expected cloud-sandbox limitation
+(api.openverse.org returns 403 here). It is not new and not the real blocker;
+the offline pool fallback is designed to cover exactly this case. The real
+problem is that the fallback pool itself has nothing usable left (see below).
+
+--- Pool status: critically exhausted ---
+$ python3 -c "... count available images per theme from _automation/img-pool.json ..."
+doctor-medical avail: 0 / total: 54
+exercise-fitness avail: 0 / total: 54
+food-nutrition avail: 0 / total: 63
+gut-digestion avail: 2 / total: 9
+heart-health avail: 0 / total: 21
+joints-mobility avail: 0 / total: 33
+meditation-calm avail: 0 / total: 23
+men-health avail: 0 / total: 7
+nature-lifestyle avail: 1 / total: 44   (the "1" is a coffee-beans close-up, kw="coffee beans")
+senior-aging avail: 0 / total: 43
+sleep-rest avail: 0 / total: 59
+social-connection avail: 5 / total: 48  (manifest has 5 stale "available" records, but they
+                                          resolve to only 2 distinct physical files on disk)
+study-focus avail: 2 / total: 54        (2 records, 1 distinct physical file)
+supplement-pills avail: 0 / total: 55
+thinking-memory avail: 0 / total: 50
+women-health avail: 0 / total: 12
+
+Distinct physical photos still available anywhere in the pool (by filename):
+  gut-digestion-06.jpg      -> a loaf of sourdough bread (close-up)
+  gut-digestion-08.jpg      -> a pile of black beans (macro)
+  nature-lifestyle-42.jpg   -> coffee beans (macro)
+  social-connection-13.jpg  -> candlelit dinner table, wine glasses, roses; no people
+  social-connection-14.jpg  -> a multi-generation group sharing a meal at a restaurant
+  study-focus-13.jpg        -> a woman reading a book, reclined in a car
+
+That is 6 distinct usable photos left in the entire pool (16 themes, 630
+manifest entries, most themes at literally 0 available). joints-mobility,
+men-health, women-health, senior-aging, thinking-memory, heart-health,
+food-nutrition, exercise-fitness and supplement-pills are all at 0.
+
+--- What was actually tried today ---
+Per the RUNBOOK's quality gate, the first 3 clean (non-duplicate-flagged)
+pending queue items were picked and fully written, researched and sourced
+(title, meta, JSON-LD, FAQ schema, 2+ PubMed/DOI citations each, word-count
+and em-dash gates all passed) before image sourcing was attempted:
+  - birdwatching-and-cognitive-health (Aging Well)
+  - shoulder-impingement-exercises (Joints & Mobility)
+  - male-pattern-baldness-causes (Men's Health)
+Each hit MISS on Openverse, then the pool fallback's last-resort theme
+cascade (every theme with 0 relevant stock falls through to whatever is
+left anywhere) installed the coffee-beans photo for both birdwatching and
+shoulder-impingement (nature-lifestyle-42.jpg was the only thing left once
+their real themes, joints-mobility/exercise-fitness/men-health, hit 0).
+That is not a real photo match for either topic, so both were dropped
+(left pending; the pool consumption was reverted, img-pool.json is back to
+its committed state) rather than published with a nonsensical hero.
+male-pattern-baldness-causes never got as far as a pool attempt worth
+keeping either, since men-health is also at 0 and doctor-medical (a
+plausible alternate theme) is also at 0.
+
+Two more clean pending topics were then swapped in specifically to target
+the only themes with any real stock left:
+  - intergenerational-programs-cognitive-health (Aging Well) -> targeted
+    social-connection (group-of-people photos are the closest plausible
+    match for a "pairing older and younger people" topic)
+  - added-sugar-daily-limit-guidelines (Nutrition) -> targeted
+    gut-digestion/food photos
+Both were also fully written and passed every content gate. Image sourcing
+still failed to produce anything genuinely on-topic:
+  - intergenerational-programs-cognitive-health: the pool fallback's best
+    real candidate (social-connection-14.jpg, the multi-generation group
+    meal photo) was silently skipped by source-image.py's own perceptual-
+    hash uniqueness gate (it is apparently too similar, by average-hash
+    distance, to some other hero image already published on the site), so
+    the fallback kept landing on social-connection-13.jpg instead (the
+    candlelit table with no people in it), which does not depict anything
+    intergenerational and was rejected on sight per the RUNBOOK's "LOOK at
+    the file" instruction.
+  - added-sugar-daily-limit-guidelines: the only reachable fallback was a
+    close-up of a sourdough loaf, which is not a recognizable illustration
+    of "added sugar" or food-label reading and would confuse readers about
+    what the article is about.
+Both were dropped (left pending); all pool-manifest consumption from these
+attempts was reverted and _automation/img-pool.json is byte-for-byte back
+to its last committed state (verified with a field-by-field diff against
+git's HEAD copy).
+
+Of the five fully-written, fully-researched, gate-passing article specs
+produced today, the first three (birdwatching-and-cognitive-health,
+shoulder-impingement-exercises, male-pattern-baldness-causes) were removed,
+since no remaining pool theme was even plausibly close for them. The other
+two are kept on disk, untracked, ready to publish immediately once the pool
+has real, on-topic stock:
+  _automation/posts/intergenerational-programs-cognitive-health.json
+  _automation/posts/added-sugar-daily-limit-guidelines.json
+Once refilled, run source-image.py for each, then gen-post.py, then the
+normal publish.py + gates + commit steps. No queue item was marked done;
+all five topics stay "pending".
+
+--- What this needs ---
+Per RUNBOOK ## Known failure and ## Requirements to run unattended: pool
+refills are a LOCAL job (this cloud sandbox cannot reach api.openverse.org
+or Wikimedia). Needed locally, where network access is open:
+  python3 _automation/build-pool.py --target 8
+...followed by a human visual audit of each new image (the RUNBOOK is
+explicit that the automated gates only verify "real, unique photo," not
+"right subject"), marking any unusable pull `"used_by": "__disqualified__"`.
+At the current burn rate (most themes already at 0, 6 photos left total
+across the whole pool), publishing cannot continue past today without a
+refill. It would also be worth checking why source-image.py's pool
+fallback cascades through every unrelated theme (by design, per its own
+"last resort" comment) rather than ever printing POOL-MISS when a theme
+has 0 relevant stock -- that design choice is what put a coffee-beans photo
+one step away from being published on a birdwatching article today.
